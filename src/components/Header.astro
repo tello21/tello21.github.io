@@ -1,0 +1,46 @@
+---
+import profile from '../content/profile.json';
+import { url } from '../lib/url';
+
+interface Props {
+  onHome?: boolean;
+}
+const { onHome = false } = Astro.props;
+
+const sections = [
+  { id: 'about', label: 'About' },
+  { id: 'articles', label: 'Articles' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
+];
+const href = (id: string) => (onHome ? `#${id}` : url(`/#${id}`));
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={onHome ? '#home' : url('/')}>
+      <span class="brand-mark" aria-hidden="true">{profile.initials}</span>
+      <span class="brand-name">{profile.name}</span>
+    </a>
+
+    <nav class="nav" aria-label="Sections">
+      {sections.map((s) => <a href={href(s.id)} data-section={s.id}>{s.label}</a>)}
+    </nav>
+
+    <a class="btn btn--dark btn--sm header-cta" href={url(profile.cv)} download>
+      Download CV
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>
+    </a>
+
+    <details class="menu">
+      <summary aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </summary>
+      <nav class="menu-panel" aria-label="Menu">
+        {sections.map((s) => <a href={href(s.id)}>{s.label}</a>)}
+        <a href={url(profile.cv)} download>Download CV ↓</a>
+      </nav>
+    </details>
+  </div>
+  {onHome && <div class="progress" aria-hidden="true"><span></span></div>}
+</header>

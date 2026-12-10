@@ -1,0 +1,45 @@
+---
+import { Content as Story, frontmatter as about } from '../../content/about.md';
+import education from '../../content/education.json';
+import experience from '../../content/experience.json';
+
+const blocks = [
+  { title: 'Education', items: education },
+  { title: 'Experience', items: experience },
+];
+---
+
+<section id="about" class="about">
+  <div class="wrap section about-grid">
+    <div class="about-story" data-reveal>
+      <p class="label">01 — About</p>
+      <h2 class="h2">{about.heading}</h2>
+      <div class="prose"><Story /></div>
+      {about.outsideWork && (
+        <div class="outside">
+          <h3 class="mini-title">Outside work</h3>
+          <p>{about.outsideWork}</p>
+        </div>
+      )}
+    </div>
+
+    <div class="about-cv" data-reveal>
+      {blocks.map((b) => (
+        <div>
+          <h3 class="mini-title">{b.title}</h3>
+          <ul class="timeline">
+            {b.items.map((e) => (
+              <li class="entry">
+                <span class="entry-years">{e.years}</span>
+                <div>
+                  <div class="entry-title">{e.title}</div>
+                  <div class="entry-detail">{e.detail}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

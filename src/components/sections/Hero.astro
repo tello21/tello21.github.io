@@ -1,0 +1,39 @@
+---
+import profile from '../../content/profile.json';
+import { url } from '../../lib/url';
+---
+
+<section id="home" class="wrap hero" aria-label="Introduction">
+  <div class="hero-main">
+    <p class="label label--accent rise">{profile.eyebrow}</p>
+    <h1 class="rise d1">{profile.name}</h1>
+    <p class="hero-lead rise d2">{profile.tagline}</p>
+    <div class="hero-actions rise d3">
+      <a class="btn btn--primary" href={url(profile.cv)} download>
+        Download CV
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>
+      </a>
+      <a class="btn btn--ghost" href={profile.linkedin.url} target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn--ghost" href="#projects">View projects →</a>
+    </div>
+  </div>
+
+  <dl class="facts rise d4">
+    {profile.facts.map((f) => (
+      <div>
+        <dt>{f.label}</dt>
+        <dd>{f.value}</dd>
+      </div>
+    ))}
+    <div>
+      <dt>Languages</dt>
+      <dd>
+        <ul class="langs">
+          {profile.languages.map((l) => (
+            <li>{l.name}<span>{l.level}</span></li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+  </dl>
+</section>

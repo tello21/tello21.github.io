@@ -1,0 +1,26 @@
+---
+import profile from '../../content/profile.json';
+import { url } from '../../lib/url';
+---
+
+<section id="contact" class="wrap section contact">
+  <div data-reveal>
+    <p class="label">04 — Contact</p>
+    <h2>{profile.contact.heading}</h2>
+    <p class="contact-text">{profile.contact.text}</p>
+  </div>
+  <div class="contact-cards" data-reveal>
+    <a class="contact-card" href={`mailto:${profile.email}`}>
+      <small>Email</small>
+      <span>{profile.email}</span>
+    </a>
+    <a class="contact-card" href={profile.linkedin.url} target="_blank" rel="noopener">
+      <small>LinkedIn</small>
+      <span>{profile.linkedin.label} ↗</span>
+    </a>
+    <a class="contact-card contact-card--accent" href={url(profile.cv)} download>
+      <small>Curriculum vitae</small>
+      <span>Download CV (PDF) ↓</span>
+    </a>
+  </div>
+</section>

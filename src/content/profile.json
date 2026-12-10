@@ -1,0 +1,30 @@
+{
+  "name": "Guido Martelli",
+  "initials": "GM",
+  "metaDescription": "Guido Martelli: management engineer and MSc in Business student at Católica Lisbon, looking for a strategy or corporate finance internship from February 2027.",
+  "eyebrow": "Strategy Consulting · Corporate Finance · M&A",
+  "tagline": "Management engineer turned business student. I like taking a messy business question, putting numbers on it and getting to a clear answer. Looking for a strategy or corporate finance internship from February 2027.",
+  "facts": [
+    { "label": "Based in", "value": "Suzhou, China" },
+    { "label": "Studying", "value": "MSc Business, Católica Lisbon" },
+    { "label": "Open to", "value": "Internships from February 2027" }
+  ],
+  "languages": [
+    { "name": "Italian", "level": "native" },
+    { "name": "English", "level": "fluent" },
+    { "name": "Spanish", "level": "fluent" },
+    { "name": "Chinese", "level": "beginner" },
+    { "name": "Portuguese", "level": "beginner" }
+  ],
+  "email": "guidomartelli8@gmail.com",
+  "linkedin": {
+    "label": "linkedin.com/in/guido-martelli",
+    "url": "https://www.linkedin.com/in/guido-martelli"
+  },
+  "cv": "/files/cv.pdf",
+  "contact": {
+    "heading": "Open to internships from February 2027.",
+    "text": "If you work in strategy or corporate finance and think I could fit your team, or just want to talk about a case, write to me."
+  },
+  "footer": "© 2026 Guido Martelli"
+}

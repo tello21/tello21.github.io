@@ -1,0 +1,59 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const p = project.data;
+const links = p.links ?? {};
+
+const linkList = [
+  links.github && { href: links.github, text: 'GitHub ↗', external: true },
+  links.demo && { href: links.demo, text: 'Live demo ↗', external: true },
+  links.pitch && { href: links.pitch, text: 'View pitch ↗', external: true },
+  links.pdf && { href: links.pdf, text: 'Download PDF ↓', external: false },
+].filter(Boolean) as { href: string; text: string; external: boolean }[];
+
+const g = p.gallery;
+const mobileImages = g ? g.mobile ?? g.images : [];
+const mobileLandscape = g ? !g.mobile : false;
+---
+
+<li class:list={['project', { 'project--plain': !g }]} data-category={p.category} data-reveal>
+  <div class="project-text">
+    <span class="project-label">{p.label}</span>
+    <h3>{p.title}</h3>
+    <p class="project-summary">{p.summary}</p>
+    <p class="project-role"><strong>What I did — </strong>{p.role}</p>
+    {!g && p.tech.length > 0 && <ul class="chips">{p.tech.map((t) => <li>{t}</li>)}</ul>}
+    {linkList.length > 0 && (
+      <div class="project-links">
+        {linkList.map((l) => (
+          <a href={url(l.href)} {...(l.external ? { target: '_blank', rel: 'noopener' } : { download: '' })}>{l.text}</a>
+        ))}
+      </div>
+    )}
+  </div>
+
+  {g && (
+    <div class="project-media">
+      <div class:list={['gallery-desktop', { 'gallery-grid': g.layout === 'grid' }]}>
+        {g.images.map((img) => (
+          <button class="zoom" type="button" data-full={url(img.src)} data-alt={img.alt} aria-label={`Open screenshot: ${img.alt}`}>
+            <img src={url(img.src)} alt={img.alt} loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
+      <div class:list={['gallery-mobile', { 'is-landscape': mobileLandscape }]} style={`--item-w: ${g.mobileWidth}px`}>
+        {mobileImages.map((img) => (
+          <button class="zoom" type="button" data-full={url(img.src)} data-alt={img.alt} aria-label={`Open screenshot: ${img.alt}`}>
+            <img src={url(img.src)} alt={img.alt} loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
+      {p.tech.length > 0 && <ul class="chips">{p.tech.map((t) => <li>{t}</li>)}</ul>}
+    </div>
+  )}
+</li>
