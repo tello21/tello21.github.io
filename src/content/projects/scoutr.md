@@ -7,8 +7,9 @@ summary: A web app that makes Chinese marketplaces readable from Europe. It turn
 role: "Led the build in a team of three: shaped the idea, designed the trust score and the comparison logic, and built the working demo in Python and Streamlit with Claude Code."
 tech: [Python, Streamlit, Claude Code, GitHub]
 links:
-  # Add the pitch link here (a URL, or a PDF placed in public/files/projects/):
-  # pitch: /files/projects/scoutr-pitch.pdf
+  github: https://github.com/tello21/Scoutr
+  # Add the pitch link here (a web link, or a file placed in public/files/projects/):
+  # pitch: https://...
 gallery:
   layout: grid
   images:
